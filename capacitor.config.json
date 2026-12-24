@@ -1,0 +1,14 @@
+{
+  "appId": "com.vision2027.app",
+  "appName": "2027 Vision",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "backgroundColor": "#06080f",
+      "showSpinner": false
+    }
+  }
+}

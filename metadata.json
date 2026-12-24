@@ -1,0 +1,6 @@
+{
+  "name": "2027 Vision",
+  "description": "A dark-theme personal goal tracker and quarterly planner with real two-way Google Sheets sync and biometric fingerprint unlock.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

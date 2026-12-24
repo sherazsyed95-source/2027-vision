@@ -1,0 +1,190 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Outfit", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+:root {
+  color-scheme: dark;
+  --bg-canvas: #06080f;
+  --bg-surface: #0f1320;
+  --bg-surface-elevated: #14192a;
+  --border-subtle: #1f273d;
+  --accent-cyan: #38bdf8;
+  --accent-violet: #8b5cf6;
+  --accent-emerald: #22c55e;
+  --accent-amber: #f59e0b;
+  --accent-coral: #ef4444;
+}
+
+html,
+body {
+  background-color: var(--bg-canvas);
+  color: #f1f5f9;
+  font-family: var(--font-sans);
+  min-height: 100dvh;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, .font-display {
+  font-family: var(--font-display);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Signature obsidian surface card with hairline border matching reference */
+.vision-card {
+  background: linear-gradient(180deg, rgba(19, 24, 39, 0.94) 0%, rgba(13, 17, 29, 0.96) 100%);
+  border: 1px solid rgba(56, 70, 102, 0.42);
+  border-radius: 1rem;
+}
+
+/* Signature cyan-to-violet gradient border card from reference hero/focus panels */
+.vision-card-gradient {
+  position: relative;
+  background: linear-gradient(160deg, rgba(20, 26, 44, 0.96) 0%, rgba(13, 16, 28, 0.98) 100%);
+  border-radius: 1rem;
+  border: 1px solid transparent;
+  background-clip: padding-box;
+}
+
+.vision-card-gradient::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(125deg, rgba(56, 189, 248, 0.62) 0%, rgba(139, 92, 246, 0.65) 60%, rgba(168, 85, 247, 0.45) 100%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* Warm bronze/amber alert card matching reference "At Risk / Neglected" */
+.vision-card-amber {
+  background: linear-gradient(180deg, rgba(44, 30, 14, 0.92) 0%, rgba(28, 19, 10, 0.96) 100%);
+  border: 1px solid rgba(217, 119, 6, 0.38);
+  border-radius: 1rem;
+}
+
+/* Subtle crimson neglected banner matching reference lock screen alert */
+.vision-card-danger {
+  background: linear-gradient(180deg, rgba(46, 20, 24, 0.92) 0%, rgba(29, 14, 18, 0.96) 100%);
+  border: 1px solid rgba(239, 68, 68, 0.34);
+  border-radius: 1rem;
+}
+
+/* Gradient progress fill matching reference image */
+.vision-progress-gradient {
+  background: linear-gradient(90deg, #8b5cf6 0%, #6366f1 42%, #38bdf8 100%);
+}
+
+/* Active pill button border for quarter tabs */
+.vision-tab-active {
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.14) 0%, rgba(139, 92, 246, 0.22) 100%);
+  border: 1px solid rgba(139, 92, 246, 0.7);
+  box-shadow: 0 0 18px rgba(139, 92, 246, 0.22);
+}
+
+/* Primary glowing violet-cyan FAB & CTA button */
+.vision-btn-primary {
+  background: linear-gradient(135deg, #38bdf8 0%, #6366f1 45%, #a855f7 100%);
+  color: #ffffff;
+  box-shadow: 0 8px 24px rgba(139, 92, 246, 0.35);
+}
+
+.vision-btn-primary:hover {
+  filter: brightness(1.08);
+}
+
+/* Official Google Sign-In Material Button styling (Dark Theme variant) */
+.gsi-material-button {
+  -webkit-user-select: none;
+  user-select: none;
+  appearance: none;
+  background-color: #131826;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  border-radius: 9999px;
+  color: #f8fafc;
+  cursor: pointer;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  height: 48px;
+  letter-spacing: 0.01em;
+  outline: none;
+  overflow: hidden;
+  padding: 0 24px;
+  position: relative;
+  text-align: center;
+  transition: background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.gsi-material-button:hover:not(:disabled) {
+  background-color: #1a2134;
+  border-color: rgba(139, 92, 246, 0.65);
+  box-shadow: 0 6px 22px rgba(56, 189, 248, 0.14);
+}
+
+.gsi-material-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Subtle ambient background grid & glow matching reference presentation */
+.vision-backdrop {
+  background-color: #06080f;
+  background-image:
+    radial-gradient(ellipse 60% 42% at 15% 0%, rgba(56, 189, 248, 0.08) 0%, transparent 65%),
+    radial-gradient(ellipse 55% 42% at 88% 4%, rgba(139, 92, 246, 0.10) 0%, transparent 65%);
+}
+
+/* Smooth custom scrollbar for dark mode */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.3);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(139, 92, 246, 0.45);
+}
+
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 12s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-spin-slow,
+  .animate-pulse,
+  .animate-spin {
+    animation: none !important;
+  }
+}
